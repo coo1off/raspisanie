@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Шпаргалка: Контрольная работа по УСН</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --text: #1a1d23;
+    --muted: #5a6270;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --warn-bg: #fffbeb;
+    --warn-border: #f59e0b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #10b981;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    margin: 0;
+    padding: 16px;
+    font-size: 14px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; color: var(--accent); }
+  .subtitle { color: var(--muted); margin: 0 0 18px; font-size: 13px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  h2 {
+    font-size: 16px;
+    margin: 0 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+    color: #0f172a;
+  }
+  h3 { font-size: 14px; margin: 12px 0 6px; color: var(--accent); }
+  .box {
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin: 8px 0;
+    font-size: 13.5px;
+  }
+  .warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); }
+  .ok { background: var(--ok-bg); border-left: 4px solid var(--ok-border); }
+  .info { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    text-align: left;
+  }
+  th { background: #f1f5f9; font-weight: 600; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #f1f5f9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 12.5px;
+  }
+  ol, ul { margin: 6px 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 12px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--accent);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .hidden { display: none; }
+  .short-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .short-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .short-box h3 { margin: 0 0 6px; font-size: 13.5px; color: var(--accent); }
+  .kv { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #e2e8f0; font-size: 13.5px; }
+  .kv:last-child { border-bottom: none; }
+  .kv strong { font-variant-numeric: tabular-nums; }
+  @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 11.5px; }
+    .card { box-shadow: none; break-inside: avoid; padding: 10px 12px; margin-bottom: 10px; }
+    .no-print, .tabs { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Шпаргалка к контрольной по УСН (Модуль 2)</h1>
+  <p class="subtitle">Алгоритмы решения + заполнение декларации + разбор образца (ООО «Звезда» и ООО «Цветы»)</p>
+
+  <div class="tabs no-print">
+    <button class="tab-btn active" id="btn-full" onclick="setMode('full')">Полная шпаргалка</button>
+    <button class="tab-btn" id="btn-short" onclick="setMode('short')">Только ответы (кратко)</button>
+  </div>
+
+  <!-- КОРОТКИЙ РЕЖИМ: МАКСИМАЛЬНО КОРОТКО ОТВЕТЫ -->
+  <div id="view-short" class="hidden">
+    <div class="card">
+      <h2>Задача № 1 — ООО «Звезда» (УСН Доходы 6%)</h2>
+      <div class="short-grid">
+        <div class="short-box">
+          <h3>Титул (стр. 001)</h3>
+          <div class="kv"><span>ИНН</span><strong>1686445566--</strong></div>
+          <div class="kv"><span>КПП</span><strong>168601322</strong></div>
+          <div class="kv"><span>Корр. / Период / ИФНС</span><strong>0-- / 34 / 1686</strong></div>
+          <div class="kv"><span>Объект / Стр. / Достов.</span><strong>1 / 004 / 1</strong></div>
+          <div class="kv"><span>Директор</span><strong>СИДОРОВ И. С.</strong></div>
+        </div>
+
+        <div class="short-box">
+          <h3>Раздел 1.1 (стр. 002) — к уплате</h3>
+          <div class="kv"><span>стр. 020 (I кв.)</span><strong>2 150</strong></div>
+          <div class="kv"><span>стр. 040 (полугодие)</span><strong>610</strong></div>
+          <div class="kv"><span>стр. 070 (9 мес.)</span><strong>2 370</strong></div>
+          <div class="kv"><span>стр. 100 (год)</span><strong>2 850</strong></div>
+          <div class="kv"><span>050 / 080 / 110</span><strong>прочерки</strong></div>
+        </div>
+
+        <div class="short-box">
+          <h3>Раздел 2.1.1 (стр. 003) — база и налог</h3>
+          <div class="kv"><span>стр. 102 (признак)</span><strong>1</strong></div>
+          <div class="kv"><span>110 / 111 / 112 / 113</span><strong>70к / 92к / 171к / 266к</strong></div>
+          <div class="kv"><span>120–123 (ставка)</span><strong>6.0</strong></div>
+          <div class="kv"><span>130 (I кв.)</span><strong>4 200</strong></div>
+          <div class="kv"><span>131 (полугодие)</span><strong>5 520</strong></div>
+          <div class="kv"><span>132 (9 мес.)</span><strong>10 260</strong></div>
+          <div class="kv"><span>133 (год)</span><strong>15 960</strong></div>
+        </div>
+
+        <div class="short-box">
+          <h3>Раздел 2.1.1 (стр. 004) — вычет</h3>
+          <div class="kv"><span>стр. 140 (I кв.)</span><strong>2 050</strong></div>
+          <div class="kv"><span>стр. 141 (полугодие)</span><strong>2 760</strong></div>
+          <div class="kv"><span>стр. 142 (9 мес.)</span><strong>5 130</strong></div>
+          <div class="kv"><span>стр. 143 (год)</span><strong>7 980</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Задача № 2 — ООО «Цветы» (УСН Д−Р 15%)</h2>
+      <div class="short-grid">
+        <div class="short-box">
+          <h3>2024 год</h3>
+          <div class="kv"><span>База (56 000 − 54 000)</span><strong>2 000</strong></div>
+          <div class="kv"><span>Единый (15%)</span><strong>300</strong></div>
+          <div class="kv"><span>Минимальный (1%)</span><strong>560</strong></div>
+          <div class="kv"><span><strong>К уплате (мин.)</strong></span><strong>560 руб.</strong></div>
+          <div class="kv"><span>Перенос (560 − 300)</span><strong>260</strong></div>
+        </div>
+        <div class="short-box">
+          <h3>2025 год</h3>
+          <div class="kv"><span>База (70 000 − 60 000)</span><strong>10 000</strong></div>
+          <div class="kv"><span>С переносом (− 260)</span><strong>9 740</strong></div>
+          <div class="kv"><span>Единый (15%)</span><strong>1 461</strong></div>
+          <div class="kv"><span>Минимальный (1%)</span><strong>700</strong></div>
+          <div class="kv"><span><strong>К уплате (единый)</strong></span><strong>1 461 руб.</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ПОЛНЫЙ РЕЖИМ -->
+  <div id="view-full">
+
+  <!-- БЛОК 1: АЛГОРИТМ ЗАДАЧИ 1 -->
+  <div class="card">
+    <h2>1. Алгоритм: УСН «Доходы» (ставка 6%) и заполнение декларации</h2>
+
+    <div class="box warn">
+      <strong>Главное правило:</strong> Доходы, налог и взносы считаются <strong>НАРАСТАЮЩИМ ИТОГОМ</strong> с начала года (I кв. → Полугодие → 9 мес. → Год). Не считай кварталы отдельно!
+    </div>
+
+    <h3>Шаг 1. Заполняем Раздел 2.1.1 (стр. 003 и 004)</h3>
+    <ol>
+      <li><strong>Признак налогоплательщика (стр. <span class="code">102</span>):</strong>
+        <span class="code">1</span> — если ООО или ИП <strong>с работниками</strong>;
+        <span class="code">2</span> — если ИП <strong>без работников</strong>.
+      </li>
+      <li><strong>Доходы нарастающим итогом (стр. <span class="code">110–113</span>):</strong>
+        <br>110 = I кв. | 111 = 110 + II кв. | 112 = 111 + III кв. | 113 = 112 + IV кв.
+      </li>
+      <li><strong>Ставка налога (стр. <span class="code">120–123</span>):</strong> обычно <span class="code">6.0</span> (если в условии не указана другая).</li>
+      <li><strong>Исчисленный налог (стр. <span class="code">130–133</span>):</strong> умножаем каждый доход на ставку:
+        <br><span class="code">стр. 130 = стр. 110 × 6%</span> (аналогично 131, 132, 133).
+      </li>
+      <li><strong>Вычет — взносы + больничные за счет работодателя (стр. <span class="code">140–143</span>):</strong>
+        <ul>
+          <li>Сначала сложи фактические взносы + больничные <strong>нарастающим итогом</strong> за каждый период.</li>
+          <li><strong>ПРОВЕРЬ ЛИМИТ!</strong>
+            <ul>
+              <li>Если <span class="code">стр. 102 = 1</span> (ООО / ИП с работниками): вычет <strong>НЕ БОЛЬШЕ 50% от налога</strong> (<span class="code">стр. 13X / 2</span>). Пишем <strong>меньшее</strong> из двух чисел: <em>фактические взносы</em> или <em>50% налога</em>.</li>
+              <li>Если <span class="code">стр. 102 = 2</span> (ИП без работников): можно уменьшить до 100%, т.е. пишем <strong>меньшее</strong> из: <em>фактические взносы</em> или <em>весь налог</em>.</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ol>
+
+    <h3>Шаг 2. Заполняем Раздел 1.1 (стр. 002) — сколько реально платить каждый квартал</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Период</th>
+          <th>Строка</th>
+          <th>Формула (на бланке тоже есть подсказки!)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>I квартал (до 28.04)</td>
+          <td><span class="code">020</span></td>
+          <td><span class="code">стр. 130 − стр. 140</span></td>
+        </tr>
+        <tr>
+          <td>Полугодие (до 28.07)</td>
+          <td><span class="code">040</span> (доплата)<br><span class="code">050</span> (уменьш.)</td>
+          <td>Считаем: <span class="code">(стр. 131 − стр. 141) − стр. 020</span>.<br>
+          Если <strong>≥ 0</strong> → пишем в <span class="code">040</span>. Если <strong>&lt; 0</strong> → число <em>без минуса</em> в <span class="code">050</span>.</td>
+        </tr>
+        <tr>
+          <td>9 месяцев (до 28.10)</td>
+          <td><span class="code">070</span> (доплата)<br><span class="code">080</span> (уменьш.)</td>
+          <td>Считаем: <span class="code">(стр. 132 − стр. 142) − (стр. 020 + стр. 040 − стр. 050)</span>.<br>
+          Если <strong>≥ 0</strong> → в <span class="code">070</span>. Если <strong>&lt; 0</strong> → <em>без минуса</em> в <span class="code">080</span>.</td>
+        </tr>
+        <tr>
+          <td>Год (ООО до 28.03, ИП до 28.04)</td>
+          <td><span class="code">100</span> (доплата)<br><span class="code">110</span> (уменьш.)</td>
+          <td>Считаем: <span class="code">(стр. 133 − стр. 143) − (стр. 020 + стр. 040 − стр. 050 + стр. 070 − стр. 080)</span>.<br>
+          Если <strong>≥ 0</strong> → в <span class="code">100</span>. Если <strong>&lt; 0</strong> → <em>без минуса</em> в <span class="code">110</span>.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="box ok">
+      <strong>Самопроверка:</strong> <span class="code">стр. 020 + 040 − 050 + 070 − 080 + 100 − 110</span> всегда должно быть равно <span class="code">стр. 133 − стр. 143</span>!
+    </div>
+
+    <h3>Шаг 3. Титульный лист (стр. 001) — коды</h3>
+    <div class="grid-2">
+      <ul>
+        <li><strong>ИНН:</strong> ООО = 10 цифр + <span class="code">--</span>; ИП = 12 цифр.</li>
+        <li><strong>КПП:</strong> ООО = 9 цифр; ИП = прочерки.</li>
+        <li><strong>Номер корректировки:</strong> <span class="code">0--</span></li>
+        <li><strong>Налоговый период (код):</strong> <span class="code">34</span> (год)</li>
+      </ul>
+      <ul>
+        <li><strong>Код ИФНС:</strong> 4 цифры из условия (напр. <span class="code">1686</span>).</li>
+        <li><strong>Объект налогообложения:</strong> <span class="code">1</span> (Доходы), <span class="code">2</span> (Д−Р).</li>
+        <li><strong>На страницах:</strong> <span class="code">004</span> (для Доходов).</li>
+        <li><strong>Достоверность:</strong> <span class="code">1</span> + ФИО директора/ИП печатными.</li>
+      </ul>
+    </div>
+    <p style="margin:4px 0 0; color: var(--muted); font-size: 12.5px;">Не забудь продублировать ИНН, КПП и номер страницы (<span class="code">002</span>, <span class="code">003</span>, <span class="code">004</span>) в шапке каждой страницы и поставить прочерки в пустых клетках!</p>
+  </div>
+
+  <!-- БЛОК 2: АЛГОРИТМ ЗАДАЧИ 2 -->
+  <div class="card">
+    <h2>2. Алгоритм: УСН «Доходы − Расходы» (ставка 15%) и минимальный налог</h2>
+    <ol>
+      <li>Считаем <strong>налоговую базу</strong>: <span class="code">База = Доходы − Расходы</span> (если &lt; 0, то база = 0, у нас убыток).</li>
+      <li>Считаем <strong>единый налог</strong>: <span class="code">Единый = База × 15%</span> (или ставка из условия).</li>
+      <li>Считаем <strong>минимальный налог</strong> (только по итогам ГОДА!): <span class="code">Минимальный = Доходы × 1%</span>.</li>
+      <li><strong>Сравниваем:</strong> платим ту сумму, которая <strong>БОЛЬШЕ</strong>!
+        <ul>
+          <li>Если <span class="code">Единый ≥ Минимальный</span> → платим <strong>единый налог</strong>.</li>
+          <li>Если <span class="code">Единый &lt; Минимальный</span> → платим <strong>минимальный налог</strong>.</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="box info">
+      <strong>Ловушка на второй год (п. 6 ст. 346.18 НК РФ):</strong><br>
+      Если в 1-м году пришлось заплатить <strong>минимальный налог</strong>, то разницу:<br>
+      <span class="code">Разница = Минимальный налог − Единый налог</span><br>
+      мы <strong>вычитаем из налоговой базы</strong> (прибавляем к расходам) <strong>в следующем году</strong>!<br>
+      <em>Если в 1-м году был убыток (Расходы &gt; Доходов), то в следующем году из базы можно вычесть и сумму убытка, и сумму минимального налога.</em>
+    </div>
+  </div>
+
+  <!-- БЛОК 3: РАЗБОР ОБРАЗЦА -->
+  <div class="card">
+    <h2>3. Готовый разбор варианта из папки (для тренировки)</h2>
+
+    <h3>Задача № 1 — ООО «Звезда» (УСН Доходы 6%, стр. 102 = 1)</h3>
+    <p style="margin:4px 0;">Доходы по кв.: 70 000 | 22 000 | 79 000 | 95 000. Взносы по кв.: 1 500 (+550 больн.) | 1 800 | 2 500 | 3 100.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Период</th>
+          <th class="num">Доход нараст.<br>(110–113)</th>
+          <th class="num">Налог 6%<br>(130–133)</th>
+          <th class="num">Факт. взносы<br>нараст.</th>
+          <th class="num">Лимит 50%<br>(13X / 2)</th>
+          <th class="num">Вычет в бланк<br>(140–143)</th>
+          <th class="num">К уплате за кв.<br>(020, 040, 070, 100)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>I квартал</td>
+          <td class="num">70 000</td>
+          <td class="num">4 200</td>
+          <td class="num">2 050</td>
+          <td class="num">2 100</td>
+          <td class="num"><strong>2 050</strong> (факт)</td>
+          <td class="num"><strong>2 150</strong> (стр. 020)</td>
+        </tr>
+        <tr>
+          <td>Полугодие</td>
+          <td class="num">92 000</td>
+          <td class="num">5 520</td>
+          <td class="num">3 850</td>
+          <td class="num">2 760</td>
+          <td class="num"><strong>2 760</strong> (лимит)</td>
+          <td class="num"><strong>610</strong> (стр. 040)</td>
+        </tr>
+        <tr>
+          <td>9 месяцев</td>
+          <td class="num">171 000</td>
+          <td class="num">10 260</td>
+          <td class="num">6 350</td>
+          <td class="num">5 130</td>
+          <td class="num"><strong>5 130</strong> (лимит)</td>
+          <td class="num"><strong>2 370</strong> (стр. 070)</td>
+        </tr>
+        <tr>
+          <td>Год</td>
+          <td class="num">266 000</td>
+          <td class="num">15 960</td>
+          <td class="num">9 450</td>
+          <td class="num">7 980</td>
+          <td class="num"><strong>7 980</strong> (лимит)</td>
+          <td class="num"><strong>2 850</strong> (стр. 100)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin:4px 0; font-size: 12.5px; color: var(--muted);">
+      Проверка: 2 150 + 610 + 2 370 + 2 850 = <strong>7 980 руб.</strong> (= 15 960 − 7 980).
+    </p>
+
+    <h3>Задача № 2 — ООО «Цветы» (УСН Доходы − Расходы 15%)</h3>
+    <ul>
+      <li><strong>2024 год:</strong> База = 56 000 − 54 000 = 2 000 руб. Единый налог = 2 000 × 15% = 300 руб. Минимальный налог = 56 000 × 1% = 560 руб. Так как 300 &lt; 560 → <strong>к уплате минимальный налог 560 руб.</strong> Разница для переноса = 560 − 300 = <strong>260 руб.</strong></li>
+      <li><strong>2025 год:</strong> База до переноса = 70 000 − 60 000 = 10 000 руб. База с учетом переноса = 10 000 − 260 = 9 740 руб. Единый налог = 9 740 × 15% = 1 461 руб. Минимальный налог = 70 000 × 1% = 700 руб. Так как 1 461 &gt; 700 → <strong>к уплате единый налог 1 461 руб.</strong></li>
+    </ul>
+  </div>
+</div>
+<script>
+  function setMode(mode) {
+    const full = document.getElementById('view-full');
+    const short = document.getElementById('view-short');
+    const btnFull = document.getElementById('btn-full');
+    const btnShort = document.getElementById('btn-short');
+    if (mode === 'short') {
+      full.classList.add('hidden');
+      short.classList.remove('hidden');
+      btnShort.classList.add('active');
+      btnFull.classList.remove('active');
+    } else {
+      short.classList.add('hidden');
+      full.classList.remove('hidden');
+      btnFull.classList.add('active');
+      btnShort.classList.remove('active');
+    }
+  }
+</script>
+</body>
+</html>

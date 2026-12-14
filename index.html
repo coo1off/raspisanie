@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>УСН Шпаргалка</title>
+<title>УСН — Ответы и Шпаргалка</title>
 <style>
   :root {
-    --bg: #f4f6f9;
+    --bg: #f3f5f8;
     --card: #ffffff;
     --text: #111827;
     --muted: #525c6a;
     --accent: #2563eb;
     --accent-soft: #eff6ff;
+    --ok-bg: #ecfdf5;
+    --ok-text: #065f46;
     --warn-bg: #fffbeb;
     --warn-border: #f59e0b;
-    --ok-bg: #ecfdf5;
-    --ok-border: #10b981;
-    --border: #dde3ec;
+    --border: #dce2ec;
   }
   * { box-sizing: border-box; }
   body {
@@ -26,22 +26,24 @@
     line-height: 1.35;
     margin: 0;
     padding: 8px;
-    font-size: 13px;
+    font-size: 13.5px;
   }
-  .container { max-width: 860px; margin: 0 auto; }
+  .container { max-width: 720px; margin: 0 auto; }
+
+  /* Вкладки сверху */
   .tabs {
-    display: flex;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5px;
     margin-bottom: 8px;
     background: #e2e8f0;
     padding: 3px;
-    border-radius: 9px;
+    border-radius: 10px;
   }
   .tab-btn {
-    flex: 1;
     border: none;
     background: transparent;
-    padding: 7px 8px;
+    padding: 8px 4px;
     border-radius: 7px;
     font-size: 13px;
     font-weight: 700;
@@ -51,19 +53,19 @@
   .tab-btn.active {
     background: #fff;
     color: var(--accent);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.09);
   }
   .hidden { display: none; }
 
-  /* === КОМПАКТНЫЙ РЕЖИМ (1 ЭКРАН ТЕЛЕФОНА) === */
-  .s-card {
+  /* Карточки */
+  .card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 7px 9px;
+    border-radius: 9px;
+    padding: 8px 10px;
     margin-bottom: 7px;
   }
-  .s-title {
+  .card-head {
     font-size: 12.5px;
     font-weight: 800;
     color: var(--accent);
@@ -71,347 +73,330 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    border-bottom: 1px solid var(--accent-soft);
+    padding-bottom: 3px;
   }
-  .s-badge {
+  .badge {
     font-size: 10.5px;
-    font-weight: 600;
+    font-weight: 700;
     background: var(--accent-soft);
     color: var(--accent);
     padding: 1px 6px;
     border-radius: 4px;
   }
-  .titul-line {
-    font-size: 11.5px;
-    line-height: 1.4;
-    color: var(--text);
-  }
-  .titul-line b { font-weight: 700; }
-  .s-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 11.5px;
-    font-variant-numeric: tabular-nums;
-  }
-  .s-table th, .s-table td {
-    border: 1px solid var(--border);
-    padding: 4px 4px;
-    text-align: right;
-  }
-  .s-table th {
-    background: #f1f5f9;
-    font-weight: 700;
-    font-size: 10.5px;
-    text-align: center;
-    line-height: 1.15;
-  }
-  .s-table td:first-child {
-    text-align: left;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .s-table .pay {
-    background: #ecfdf5;
-    font-weight: 800;
-    color: #065f46;
-  }
-  .s-table .sub {
-    display: block;
-    font-size: 9.5px;
-    font-weight: 500;
-    color: var(--muted);
-  }
-  .s-foot {
-    font-size: 10.5px;
-    color: var(--muted);
-    margin-top: 4px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-  .z2-grid {
+
+  /* Задача 1 — точь-в-точь как в бланке */
+  .titul-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px;
-  }
-  .z2-col {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 6px 7px;
-    font-size: 11.5px;
-    line-height: 1.4;
-  }
-  .z2-head {
-    font-weight: 800;
+    gap: 3px 10px;
     font-size: 12px;
-    color: #0f172a;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 3px;
-    padding-bottom: 2px;
   }
-  .z2-ans {
-    margin-top: 3px;
-    padding: 2px 5px;
-    background: #ecfdf5;
-    color: #065f46;
+  .titul-full {
+    grid-column: 1 / -1;
+    background: #f8fafc;
+    border: 1px dashed var(--border);
+    border-radius: 5px;
+    padding: 3px 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    margin: 2px 0;
+  }
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-weight: 800;
-    border-radius: 4px;
-    display: inline-block;
+    color: #0f172a;
   }
-  .mini-tip {
-    background: var(--warn-bg);
-    border-left: 3px solid var(--warn-border);
-    border-radius: 6px;
-    padding: 5px 8px;
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 7px;
+  }
+  .two-col .card { margin-bottom: 0; }
+  .row-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 3px 0;
+    border-bottom: 1px dashed #e5e7eb;
+    font-size: 12.5px;
+  }
+  .row-line:last-child { border-bottom: none; }
+  .str-num {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #334155;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700;
     font-size: 11px;
-    line-height: 1.3;
-    color: #451a03;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-right: 4px;
+  }
+  .val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--ok-text);
+  }
+  .note-small {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 3px;
   }
 
-  /* === ПОЛНЫЙ РЕЖИМ === */
-  .card {
+  .b-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .b-table th, .b-table td {
+    border: 1px solid var(--border);
+    padding: 4px 5px;
+    text-align: left;
+  }
+  .b-table th {
+    background: #f1f5f9;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .b-table td { white-space: nowrap; }
+
+  /* Задача 2 — как писать ручкой */
+  .hand-card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
+    padding: 11px 13px;
+    margin-bottom: 9px;
   }
-  h2 {
-    font-size: 15.5px;
-    margin: 0 0 8px;
-    padding-bottom: 5px;
+  .hand-year {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 6px;
     border-bottom: 2px solid var(--accent-soft);
-    color: #0f172a;
+    padding-bottom: 3px;
   }
-  h3 { font-size: 13.5px; margin: 10px 0 5px; color: var(--accent); }
-  .box { padding: 8px 10px; border-radius: 7px; margin: 7px 0; font-size: 13px; }
-  .warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); }
-  .ok { background: var(--ok-bg); border-left: 4px solid var(--ok-border); }
-  .info { background: var(--accent-soft); border-left: 4px solid var(--accent); }
-  .full-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 6px 0;
-    font-size: 12.5px;
+  .hand-line {
+    font-size: 13.5px;
+    line-height: 1.55;
+    padding: 2px 0;
+    border-bottom: 1px dashed #eef2f6;
   }
-  .full-table th, .full-table td {
+  .hand-line:last-child { border-bottom: none; }
+  .hand-ans {
+    margin-top: 6px;
+    padding: 6px 10px;
+    background: var(--ok-bg);
+    color: var(--ok-text);
+    font-weight: 800;
+    font-size: 14px;
+    border-radius: 7px;
+  }
+  .tip-box {
+    background: var(--warn-bg);
+    border-left: 3px solid var(--warn-border);
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: #451a03;
+  }
+
+  /* Вкладка Формулы */
+  .f-card {
+    background: var(--card);
     border: 1px solid var(--border);
-    padding: 5px 7px;
-    text-align: left;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 13px;
   }
-  .full-table th { background: #f1f5f9; font-weight: 600; }
+  .f-card h2 {
+    font-size: 14.5px;
+    margin: 0 0 7px;
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent-soft);
+    padding-bottom: 4px;
+  }
+  .f-card ol, .f-card ul { margin: 5px 0; padding-left: 18px; }
+  .f-card li { margin-bottom: 4px; }
   .code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     background: #f1f5f9;
     padding: 1px 4px;
     border-radius: 4px;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 12px;
-  }
-  ol, ul { margin: 5px 0; padding-left: 18px; }
-  li { margin-bottom: 3px; }
-  @media print {
-    body { background: #fff; padding: 0; }
-    .tabs { display: none !important; }
   }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="tabs">
-    <button class="tab-btn active" id="btn-short" onclick="setMode('short')">Ответы (1 экран)</button>
-    <button class="tab-btn" id="btn-full" onclick="setMode('full')">Полная шпаргалка</button>
+    <button class="tab-btn active" id="btn-z1" onclick="showTab('z1')">Задача 1</button>
+    <button class="tab-btn" id="btn-z2" onclick="showTab('z2')">Задача 2</button>
+    <button class="tab-btn" id="btn-f" onclick="showTab('f')">Формулы</button>
   </div>
 
-  <!-- ========== КОМПАКТНЫЙ РЕЖИМ (ВСЕ В 1 ЭКРАН ТЕЛЕФОНА) ========== -->
-  <div id="view-short">
-    <!-- Титул -->
-    <div class="s-card">
-      <div class="s-title">
-        <span>Титул (стр. 001) — ООО «ЗВЕЗДА»</span>
-        <span class="s-badge">УСН Доходы 6%</span>
+  <!-- ==================== ЭКРАН 1: ЗАДАЧА 1 (ПО СТРАНИЦАМ БЛАНКА) ==================== -->
+  <div id="tab-z1">
+    <!-- Стр. 001 -->
+    <div class="card">
+      <div class="card-head">
+        <span>Стр. 001 — Титульный лист</span>
+        <span class="badge">ООО «Звезда»</span>
       </div>
-      <div class="titul-line">
-        ИНН <b>1686445566--</b> · КПП <b>168601322</b> · ИФНС <b>1686</b><br>
-        Корр: <b>0--</b> · Пер: <b>34</b> · Объект: <b>1</b> · Стр: <b>004</b> · Дост: <b>1</b> (СИДОРОВ И.С.)
+      <div class="titul-grid">
+        <div>ИНН: <span class="mono">1686445566--</span></div>
+        <div>КПП: <span class="mono">168601322</span></div>
+        <div>Корр: <span class="mono">0--</span> · Период: <span class="mono">34</span></div>
+        <div>Код ИФНС: <span class="mono">1686</span></div>
+        <div class="titul-full">ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ "ЗВЕЗДА"</div>
+        <div>Объект: <span class="mono">1</span> · На <span class="mono">004</span> стр.</div>
+        <div>Достов.: <span class="mono">1</span> (директор)</div>
+        <div class="titul-full" style="font-weight:600;">ФИО: <span class="mono">СИДОРОВ ИВАН СЕРГЕЕВИЧ</span></div>
       </div>
     </div>
 
-    <!-- Задача 1 -->
-    <div class="s-card">
-      <div class="s-title">
-        <span>Задача №1 — Декларация (стр. 002–004)</span>
-        <span class="s-badge">стр. 102 = 1</span>
+    <!-- Стр. 002 и Стр. 004 рядом -->
+    <div class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <span>Стр. 002 (Разд. 1.1)</span>
+        </div>
+        <div class="row-line"><span><span class="str-num">020</span>I кв.</span><span class="val">2150</span></div>
+        <div class="row-line"><span><span class="str-num">040</span>6 мес</span><span class="val">610</span></div>
+        <div class="row-line"><span><span class="str-num">070</span>9 мес</span><span class="val">2370</span></div>
+        <div class="row-line"><span><span class="str-num">100</span>Год</span><span class="val">2850</span></div>
+        <div class="note-small">050, 080, 110 — прочерки</div>
       </div>
-      <table class="s-table">
+
+      <div class="card">
+        <div class="card-head">
+          <span>Стр. 004 (Вычет)</span>
+        </div>
+        <div class="row-line"><span><span class="str-num">140</span>I кв.</span><span class="val">2050</span></div>
+        <div class="row-line"><span><span class="str-num">141</span>6 мес</span><span class="val">2760</span></div>
+        <div class="row-line"><span><span class="str-num">142</span>9 мес</span><span class="val">5130</span></div>
+        <div class="row-line"><span><span class="str-num">143</span>Год</span><span class="val">7980</span></div>
+        <div class="note-small">150–162 — пусто</div>
+      </div>
+    </div>
+
+    <!-- Стр. 003 -->
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-head">
+        <span>Стр. 003 — Раздел 2.1.1</span>
+        <span class="badge">стр. 102 = 1</span>
+      </div>
+      <table class="b-table">
         <thead>
           <tr>
-            <th>Период</th>
-            <th>Доход<br>110–113</th>
-            <th>Налог 6%<br>130–133</th>
-            <th>Вычет<br>140–143</th>
-            <th>К уплате<br>Раздел 1.1</th>
+            <th>Доходы (110–113)</th>
+            <th>Ставка</th>
+            <th>Налог (130–133)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>I кв.</td>
-            <td>70 000</td>
-            <td>4 200</td>
-            <td>2 050</td>
-            <td class="pay">2 150 <span class="sub">стр. 020</span></td>
+            <td><span class="str-num">110</span><span class="mono">70000</span></td>
+            <td><span class="str-num">120</span><span class="mono">6.0</span></td>
+            <td><span class="str-num">130</span><span class="val">4200</span></td>
           </tr>
           <tr>
-            <td>6 мес</td>
-            <td>92 000</td>
-            <td>5 520</td>
-            <td>2 760</td>
-            <td class="pay">610 <span class="sub">стр. 040</span></td>
+            <td><span class="str-num">111</span><span class="mono">92000</span></td>
+            <td><span class="str-num">121</span><span class="mono">6.0</span></td>
+            <td><span class="str-num">131</span><span class="val">5520</span></td>
           </tr>
           <tr>
-            <td>9 мес</td>
-            <td>171 000</td>
-            <td>10 260</td>
-            <td>5 130</td>
-            <td class="pay">2 370 <span class="sub">стр. 070</span></td>
+            <td><span class="str-num">112</span><span class="mono">171000</span></td>
+            <td><span class="str-num">122</span><span class="mono">6.0</span></td>
+            <td><span class="str-num">132</span><span class="val">10260</span></td>
           </tr>
           <tr>
-            <td>Год</td>
-            <td>266 000</td>
-            <td>15 960</td>
-            <td>7 980</td>
-            <td class="pay">2 850 <span class="sub">стр. 100</span></td>
+            <td><span class="str-num">113</span><span class="mono">266000</span></td>
+            <td><span class="str-num">123</span><span class="mono">6.0</span></td>
+            <td><span class="str-num">133</span><span class="val">15960</span></td>
           </tr>
         </tbody>
       </table>
-      <div class="s-foot">
-        <span>Ставка <b>120–123: 6.0</b></span>
-        <span><b>050 / 080 / 110:</b> прочерки</span>
-        <span>Σ уплат = <b>7 980</b></span>
-      </div>
-    </div>
-
-    <!-- Задача 2 -->
-    <div class="s-card">
-      <div class="s-title">
-        <span>Задача №2 — ООО «Цветы»</span>
-        <span class="s-badge">УСН Д−Р 15%</span>
-      </div>
-      <div class="z2-grid">
-        <div class="z2-col">
-          <div class="z2-head">2024 год</div>
-          База: 56к − 54к = <b>2 000</b><br>
-          Ед. 15%: <b>300</b> · Мин 1%: <b>560</b><br>
-          Перенос: 560 − 300 = <b>260</b><br>
-          <span class="z2-ans">Платить: 560 (мин)</span>
-        </div>
-        <div class="z2-col">
-          <div class="z2-head">2025 год</div>
-          База: 70к − 60к = <b>10 000</b><br>
-          С перен.: 10к − 260 = <b>9 740</b><br>
-          Ед. 15%: <b>1 461</b> · Мин: <b>700</b><br>
-          <span class="z2-ans">Платить: 1 461 (ед)</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Мини-памятка -->
-    <div class="mini-tip">
-      <b>Памятка:</b> Доходы и взносы — <b>нарастающим</b>! ООО/ИП с раб. (102=1): вычет ≤<b>50%</b> налога; ИП без раб. (102=2): до <b>100%</b>. Д−Р: платим <b>max(15%, 1% от дох.)</b>, разницу (Мин−Ед) вычитаем из базы след. года.
+      <div class="note-small">Вверху стр. 002, 003, 004 тоже пиши ИНН <b>1686445566--</b>, КПП <b>168601322</b> и номер стр. Пустые клетки — прочерки.</div>
     </div>
   </div>
 
-  <!-- ========== ПОЛНЫЙ РЕЖИМ (АЛГОРИТМЫ И ФОРМУЛЫ) ========== -->
-  <div id="view-full" class="hidden">
-    <div class="card">
-      <h2>1. Алгоритм: УСН «Доходы» (ставка 6%) и декларация</h2>
-      <div class="box warn">
-        <strong>Главное правило:</strong> Доходы, налог и взносы считаются <strong>НАРАСТАЮЩИМ ИТОГОМ</strong> с начала года (I кв. → Полугодие → 9 мес. → Год).
-      </div>
+  <!-- ==================== ЭКРАН 2: ЗАДАЧА 2 (ПИСАТЬ РУЧКОЙ) ==================== -->
+  <div id="tab-z2" class="hidden">
+    <div class="hand-card">
+      <div class="hand-year">Задача № 2 — 2024 год (ООО «Цветы», УСН Д−Р 15%)</div>
+      <div class="hand-line"><b>56 000 − 54 000 = 2 000 руб.</b> — налоговая база</div>
+      <div class="hand-line"><b>2 000 × 15% = 300 руб.</b> — сумма единого налога</div>
+      <div class="hand-line"><b>56 000 × 1% = 560 руб.</b> — сумма минимального налога</div>
+      <div class="hand-ans">К уплате за 2024 год: 560 руб. (минимальный налог)</div>
+    </div>
 
-      <h3>Шаг 1. Раздел 2.1.1 (стр. 003 и 004)</h3>
+    <div class="hand-card">
+      <div class="hand-year">2025 год</div>
+      <div class="hand-line"><b>70 000 − 60 000 = 10 000 руб.</b> — нал. база без учета переноса</div>
+      <div class="hand-line"><b>560 − 300 = 260 руб.</b> — разница за 2024 год (переносим в расходы)</div>
+      <div class="hand-line"><b>10 000 − 260 = 9 740 руб.</b> — нал. база с учетом переноса</div>
+      <div class="hand-line"><b>9 740 × 15% = 1 461 руб.</b> — сумма единого налога</div>
+      <div class="hand-line"><b>70 000 × 1% = 700 руб.</b> — сумма минимального налога</div>
+      <div class="hand-ans">К уплате за 2025 год: 1 461 руб. (единый налог)</div>
+    </div>
+
+    <div class="tip-box">
+      <b>Если завтра другие цифры:</b> просто подставь их в эти же строчки! Всегда платим <b>большую</b> сумму (единый или минимальный 1% от доходов). Если заплатили минимальный — разницу (Мин − Ед) вычитаем из базы следующего года.
+    </div>
+  </div>
+
+  <!-- ==================== ЭКРАН 3: ФОРМУЛЫ (ЕСЛИ ДРУГОЙ ВАРИАНТ) ==================== -->
+  <div id="tab-f" class="hidden">
+    <div class="f-card">
+      <h2>Задача 1 — УСН «Доходы» (как считать любой вариант)</h2>
       <ol>
-        <li><strong>Признак (стр. <span class="code">102</span>):</strong> <span class="code">1</span> — ООО или ИП с работниками; <span class="code">2</span> — ИП без работников.</li>
-        <li><strong>Доходы нараст. (стр. <span class="code">110–113</span>):</strong> 110 = I кв. | 111 = 110 + II кв. | 112 = 111 + III кв. | 113 = 112 + IV кв.</li>
-        <li><strong>Ставка (стр. <span class="code">120–123</span>):</strong> <span class="code">6.0</span> (если в условии нет другой).</li>
-        <li><strong>Исчисленный налог (стр. <span class="code">130–133</span>):</strong> <span class="code">стр. 11X × 6%</span>.</li>
-        <li><strong>Вычет — взносы + больничные за счет работодателя (стр. <span class="code">140–143</span>):</strong>
+        <li><b>Доходы (<span class="code">110–113</span>):</b> складываем <b>нарастающим итогом</b> (I кв → +II кв → +III кв → +IV кв).</li>
+        <li><b>Налог (<span class="code">130–133</span>):</b> умножаем каждый доход на ставку (<span class="code">6%</span>).</li>
+        <li><b>Вычет (<span class="code">140–143</span>):</b> складываем взносы + больничные за счет работодателя <b>нарастающим итогом</b> и проверяем лимит:
           <ul>
-            <li>Складываем взносы + больничные <strong>нарастающим итогом</strong>.</li>
-            <li>Если <span class="code">102 = 1</span>: берем <strong>меньшее</strong> из <em>факт. взносов</em> и <em>50% от налога (13X / 2)</em>.</li>
-            <li>Если <span class="code">102 = 2</span>: можно до 100%, берем <strong>меньшее</strong> из <em>факт. взносов</em> и <em>налога (13X)</em>.</li>
+            <li>ООО или ИП <b>с работниками</b> (<span class="code">102 = 1</span>): вычет <b>не больше 50% налога</b> (<span class="code">13X / 2</span>). Пишем <b>меньшее</b> из взносов и половины налога.</li>
+            <li>ИП <b>без работников</b> (<span class="code">102 = 2</span>): можно уменьшить <b>до 100%</b> (до нуля).</li>
           </ul>
         </li>
+        <li><b>Раздел 1.1 (сколько платить каждый квартал):</b>
+          <ul>
+            <li><span class="code">020</span> = <span class="code">130 − 140</span></li>
+            <li><span class="code">040</span> = <span class="code">(131 − 141) − 020</span> <i>(если &lt; 0, то без минуса в <span class="code">050</span>)</i></li>
+            <li><span class="code">070</span> = <span class="code">(132 − 142) − (020 + 040 − 050)</span> <i>(если &lt; 0 → в <span class="code">080</span>)</i></li>
+            <li><span class="code">100</span> = <span class="code">(133 − 143) − (020 + 040 − 050 + 070 − 080)</span> <i>(если &lt; 0 → в <span class="code">110</span>)</i></li>
+          </ul>
+        </li>
+        <li><b>Проверка:</b> сумма <span class="code">020 + 040 − 050 + 070 − 080 + 100 − 110</span> должна равняться <span class="code">133 − 143</span>.</li>
       </ol>
-
-      <h3>Шаг 2. Раздел 1.1 (стр. 002) — к уплате / уменьшению</h3>
-      <table class="full-table">
-        <thead>
-          <tr><th>Период</th><th>Строка</th><th>Формула</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>I кв. (до 28.04)</td>
-            <td><span class="code">020</span></td>
-            <td><span class="code">130 − 140</span></td>
-          </tr>
-          <tr>
-            <td>Полугодие (до 28.07)</td>
-            <td><span class="code">040</span> / <span class="code">050</span></td>
-            <td><span class="code">(131 − 141) − 020</span> (≥0 в 040; &lt;0 без минуса в 050)</td>
-          </tr>
-          <tr>
-            <td>9 мес. (до 28.10)</td>
-            <td><span class="code">070</span> / <span class="code">080</span></td>
-            <td><span class="code">(132 − 142) − (020 + 040 − 050)</span> (≥0 в 070; &lt;0 в 080)</td>
-          </tr>
-          <tr>
-            <td>Год (до 28.03 / 28.04)</td>
-            <td><span class="code">100</span> / <span class="code">110</span></td>
-            <td><span class="code">(133 − 143) − (020 + 040 − 050 + 070 − 080)</span> (≥0 в 100; &lt;0 в 110)</td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="box ok">
-        <strong>Проверка:</strong> <span class="code">020 + 040 − 050 + 070 − 080 + 100 − 110 = 133 − 143</span>.
-      </div>
     </div>
 
-    <div class="card">
-      <h2>2. Алгоритм: УСН «Доходы − Расходы» (15%) и минимальный налог</h2>
+    <div class="f-card">
+      <h2>Задача 2 — УСН «Доходы − Расходы» (15%)</h2>
       <ol>
-        <li><strong>База:</strong> <span class="code">Доходы − Расходы</span> (если &lt; 0, то база = 0, убыток).</li>
-        <li><strong>Единый налог:</strong> <span class="code">База × 15%</span>.</li>
-        <li><strong>Минимальный налог (за год):</strong> <span class="code">Доходы × 1%</span>.</li>
-        <li><strong>Платим то, что БОЛЬШЕ!</strong></li>
+        <li><b>База</b> = <span class="code">Доходы − Расходы</span> (если &lt; 0, то база = 0, убыток).</li>
+        <li><b>Единый налог</b> = <span class="code">База × 15%</span>.</li>
+        <li><b>Минимальный налог</b> = <span class="code">Доходы × 1%</span> (только за год!).</li>
+        <li><b>К уплате:</b> выбираем <b>большее</b> число!</li>
+        <li><b>Перенос на след. год:</b> если заплатили минимальный, разницу <span class="code">Минимальный − Единый</span> вычитаем из базы след. года. Если был убыток — вычитаем и убыток, и минимальный налог.</li>
       </ol>
-      <div class="box info">
-        <strong>Перенос на следующий год (п. 6 ст. 346.18 НК РФ):</strong><br>
-        Если заплатили <strong>минимальный налог</strong>, то разницу <span class="code">Минимальный − Единый</span> вычитаем из базы следующего года.<br>
-        Если был <strong>убыток</strong> (Расходы &gt; Доходов), то в следующем году вычитаем из базы и сумму убытка, и сумму минимального налога.
-      </div>
     </div>
   </div>
 </div>
 
 <script>
-  function setMode(mode) {
-    const full = document.getElementById('view-full');
-    const short = document.getElementById('view-short');
-    const btnFull = document.getElementById('btn-full');
-    const btnShort = document.getElementById('btn-short');
-    if (mode === 'short') {
-      full.classList.add('hidden');
-      short.classList.remove('hidden');
-      btnShort.classList.add('active');
-      btnFull.classList.remove('active');
-    } else {
-      short.classList.add('hidden');
-      full.classList.remove('hidden');
-      btnFull.classList.add('active');
-      btnShort.classList.remove('active');
-    }
+  function showTab(name) {
+    ['z1', 'z2', 'f'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+      document.getElementById('btn-' + t).classList.toggle('active', t === name);
+    });
   }
 </script>
 </body>

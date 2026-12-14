@@ -33,8 +33,8 @@
   /* Вкладки сверху */
   .tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 5px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
     margin-bottom: 8px;
     background: #e2e8f0;
     padding: 3px;
@@ -43,12 +43,13 @@
   .tab-btn {
     border: none;
     background: transparent;
-    padding: 8px 4px;
+    padding: 8px 2px;
     border-radius: 7px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--muted);
     cursor: pointer;
+    white-space: nowrap;
   }
   .tab-btn.active {
     background: #fff;
@@ -232,6 +233,25 @@
     font-weight: 700;
     font-size: 12px;
   }
+  .step-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 99px;
+    margin-right: 6px;
+  }
+  .rule-hl {
+    background: #ecfdf5;
+    border-left: 3px solid #10b981;
+    padding: 6px 9px;
+    border-radius: 6px;
+    margin: 6px 0 2px;
+    font-size: 12.5px;
+    color: #064e3b;
+  }
 </style>
 </head>
 <body>
@@ -239,6 +259,7 @@
   <div class="tabs">
     <button class="tab-btn active" id="btn-z1" onclick="showTab('z1')">Задача 1</button>
     <button class="tab-btn" id="btn-z2" onclick="showTab('z2')">Задача 2</button>
+    <button class="tab-btn" id="btn-g" onclick="showTab('g')">По шагам</button>
     <button class="tab-btn" id="btn-f" onclick="showTab('f')">Формулы</button>
   </div>
 
@@ -353,7 +374,93 @@
     </div>
   </div>
 
-  <!-- ==================== ЭКРАН 3: ФОРМУЛЫ (ЕСЛИ ДРУГОЙ ВАРИАНТ) ==================== -->
+  <!-- ==================== ЭКРАН 3: ПО ШАГАМ (ДЛЯ ТЕХ, КТО НЕ ПОНЯЛ) ==================== -->
+  <div id="tab-g" class="hidden">
+    <div class="f-card">
+      <h2>Главное: в каком порядке заполнять листы бланка</h2>
+      <div class="tip-box" style="margin-bottom:6px;">
+        <b>Не иди по порядку 1→2→3→4!</b> Страницу 2 (Раздел 1.1) заполняют <b>В САМОМ КОНЦЕ</b>, потому что в нее подставляются цифры со страниц 3 и 4.<br>
+        Правильный порядок: <b>Стр. 1 → Стр. 3 → Стр. 4 → Стр. 2</b>.
+      </div>
+    </div>
+
+    <div class="f-card">
+      <h2><span class="step-tag">ШАГ 1</span> Стр. 001 (Титул) — просто перепиши из условия</h2>
+      <ul>
+        <li><b>ИНН и КПП</b> — прямо из первой строчки задачи. У ООО в ИНН 10 цифр, а клеток 12 → в последние 2 клетки ставь <span class="code">--</span>.</li>
+        <li><b>Номер корректировки:</b> всегда <span class="code">0--</span>.</li>
+        <li><b>Налоговый период (код):</b> всегда <span class="code">34</span> (значит «год»).</li>
+        <li><b>Код налогового органа:</b> 4 цифры ИФНС из условия (в образце <span class="code">1686</span>).</li>
+        <li><b>Налогоплательщик:</b> название фирмы заглавными буквами, по букве в клетку.</li>
+        <li><b>Объект налогообложения:</b> если в задаче «Доходы» — пиши <span class="code">1</span>.</li>
+        <li><b>На ... страницах:</b> пиши <span class="code">004</span>.</li>
+        <li><b>Достоверность подтверждаю:</b> ставь <span class="code">1</span> и ФИО директора из условия.</li>
+      </ul>
+      <div class="rule-hl"><b>Не забудь:</b> сверху на стр. 002, 003, 004 тоже перепиши ИНН, КПП и номер страницы!</div>
+    </div>
+
+    <div class="f-card">
+      <h2><span class="step-tag">ШАГ 2</span> Сразу идем на Стр. 003 (Доходы и Налог)</h2>
+      <ol>
+        <li><b>Строка <span class="code">102</span>:</b> если в задаче ООО (или ИП с работниками) — ставь <span class="code">1</span>. Если ИП <i>без</i> работников — ставь <span class="code">2</span>.</li>
+        <li><b>Строки <span class="code">110–113</span> (Доходы):</b> берем доходы по кварталам из условия и <b>складываем как снежный ком</b>:
+          <ul>
+            <li><span class="code">110</span> = просто I кв. (70 000)</li>
+            <li><span class="code">111</span> = <span class="code">110</span> + II кв. (70 000 + 22 000 = <b>92 000</b>)</li>
+            <li><span class="code">112</span> = <span class="code">111</span> + III кв. (92 000 + 79 000 = <b>171 000</b>)</li>
+            <li><span class="code">113</span> = <span class="code">112</span> + IV кв. (171 000 + 95 000 = <b>266 000</b>)</li>
+          </ul>
+        </li>
+        <li><b>Строки <span class="code">120–123</span> (Ставка):</b> везде пишем ставку из условия (обычно <span class="code">6.0</span>).</li>
+        <li><b>Строки <span class="code">130–133</span> (Налог):</b> каждую цифру из <span class="code">110–113</span> умножаем на калькуляторе на <span class="code">0.06</span> (это 6%):
+          <br>70 000 × 0.06 = <b>4 200</b> → в <span class="code">130</span> (и так же <span class="code">131, 132, 133</span>).
+        </li>
+      </ol>
+    </div>
+
+    <div class="f-card">
+      <h2><span class="step-tag">ШАГ 3</span> Идем на Стр. 004 (Вычет — строки 140–143)</h2>
+      <p style="margin:0 0 5px;">Налог можно уменьшить на <b>страховые взносы + больничные за счет работодателя</b>. Делай так:</p>
+      <ol>
+        <li>Сложи взносы (и больничный, если есть!) <b>как снежный ком</b>:
+          <br>I кв.: 1 500 + 550 = <b>2 050</b>
+          <br>6 мес: 2 050 + 1 800 = <b>3 850</b>
+          <br>9 мес: 3 850 + 2 500 = <b>6 350</b>
+          <br>Год: 6 350 + 3 100 = <b>9 450</b>
+        </li>
+        <li>Для каждого периода подели налог (<span class="code">130–133</span>) <b>на 2</b> — это <b>потолок</b> (при <span class="code">102 = 1</span> нельзя вычесть больше половины налога!):
+          <br>I кв.: 4 200 / 2 = 2 100. Наши 2 050 меньше → пишем <b>2 050</b> в <span class="code">140</span>.
+          <br>6 мес: 5 520 / 2 = 2 760. Наши 3 850 больше → режем до <b>2 760</b> в <span class="code">141</span>.
+          <br>9 мес: 10 260 / 2 = 5 130. Наши 6 350 больше → режем до <b>5 130</b> в <span class="code">142</span>.
+          <br>Год: 15 960 / 2 = 7 980. Наши 9 450 больше → режем до <b>7 980</b> в <span class="code">143</span>.
+        </li>
+      </ol>
+      <div class="rule-hl"><b>Запомни одной фразой:</b> сравни «взносы комом» и «половину налога» — <b>в бланк пиши МЕНЬШЕЕ!</b></div>
+    </div>
+
+    <div class="f-card">
+      <h2><span class="step-tag">ШАГ 4</span> Возвращаемся на Стр. 002 (Раздел 1.1)</h2>
+      <p style="margin:0 0 5px;">Считаем, сколько доплатить за каждый квартал (формулы написаны прямо на бланке!):</p>
+      <ul>
+        <li><span class="code">020</span> = <span class="code">130 − 140</span> = 4 200 − 2 050 = <b>2 150</b></li>
+        <li><span class="code">040</span> = (<span class="code">131 − 141</span>) − <span class="code">020</span> = 2 760 − 2 150 = <b>610</b></li>
+        <li><span class="code">070</span> = (<span class="code">132 − 142</span>) − (<span class="code">020 + 040</span>) = 5 130 − 2 760 = <b>2 370</b></li>
+        <li><span class="code">100</span> = (<span class="code">133 − 143</span>) − (<span class="code">020 + 040 + 070</span>) = 7 980 − 5 130 = <b>2 850</b></li>
+      </ul>
+      <div class="tip-box">Если где-то вышел <b>минус</b> — просто напиши число без минуса в строку чуть ниже (<span class="code">050</span>, <span class="code">080</span> или <span class="code">110</span>).</div>
+    </div>
+
+    <div class="f-card">
+      <h2><span class="step-tag">ШАГ 5</span> Задача № 2 — пишем от руки (30 секунд)</h2>
+      <ol>
+        <li><b>За 1-й год:</b> вычти <i>Доходы − Расходы</i>, умножь на <span class="code">0.15</span> (единый). Потом умножь <b>Доходы</b> на <span class="code">0.01</span> (минимальный). <b>Платим то, что больше!</b></li>
+        <li><b>За 2-й год:</b> снова вычти <i>Доходы − Расходы</i>. Если в 1-м году платили минимальный → вычти из этой базы разницу <i>(Мин. налог − Единый налог)</i> за 1-й год!</li>
+        <li>Умножь новую базу на <span class="code">0.15</span> и сравни с 1% от доходов 2-го года. Снова <b>платим то, что больше!</b></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ==================== ЭКРАН 4: ФОРМУЛЫ (ЕСЛИ ДРУГОЙ ВАРИАНТ) ==================== -->
   <div id="tab-f" class="hidden">
     <div class="f-card">
       <h2>Задача 1 — УСН «Доходы» (как считать любой вариант)</h2>
@@ -393,7 +500,7 @@
 
 <script>
   function showTab(name) {
-    ['z1', 'z2', 'f'].forEach(t => {
+    ['z1', 'z2', 'g', 'f'].forEach(t => {
       document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
       document.getElementById('btn-' + t).classList.toggle('active', t === name);
     });
